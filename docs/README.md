@@ -8,6 +8,10 @@ of earlier development experiments.
 engineering gates, latest review evidence, blockers, decision log and optional
 future work.
 
+**Architectural reassessment:** [Handoff for Astra 6.3](handoff-architectural-reassessment-2026-12-23.md)
+summarizes the actual project state, architecture, known weaknesses, outstanding
+questions and recommended investigation areas for the next development phase.
+
 ## Use and understand the assistant
 
 - [Local usage](local-usage.md): indexing, library maintenance, API scopes, evidence,

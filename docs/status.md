@@ -1,12 +1,16 @@
 # Project status
 
-**Last updated:** 2026-10-30
+**Last updated:** 2026-12-23
 
-**Application code baseline:** `38e474a` (2026-10-29)
+**Application code baseline:** `d3bbbd3` (2026-12-23)
 
-**Dependency update:** `pymupdf` 2.0 and `fastapi` 0.156.3 (`uv.lock`);
-`filelock` 4.2.4 and `setuptools` 84.2.1 security patches (PR #96); the
-`certifi` 2026.10.19 security update is retained.
+**Dependency updates since `38e474a`:** Dependabot PRs #98, #100 and #101 updated
+`fastapi` 0.156.3 → 0.162.0, `pymupdf` 2.0 → 2.1, `sentence-transformers`
+6.1.0 → 6.2.0, `opentelemetry-api` 1.45.1 → 1.45.2, `ruff` 0.17.1 → 0.17.3,
+`mypy` 2.4.0 → 2.4.1, `playwright` 1.64.0 → 1.64.1 and `ast-serialize`
+0.11.2 → 0.13.1 (`uv.lock`). No application code, model, prompt or evaluation
+setting changed. The `filelock` 4.2.4 and `setuptools` 84.2.1 security patches
+(PR #96) and the `certifi` 2026.10.19 security update are retained.
 
 **Decision:** local v1 remains open. Current `main` includes the merged grounding
 contract v49 from PR #92; its focused development controls passed, but the broader
@@ -34,9 +38,9 @@ verifier reliability remain open.
 
 | Item | Current record |
 | --- | --- |
-| Current application code | `38e474a` (2026-10-29), grounding v49; dependency-only change since `5b95dfd` |
+| Current application code | `d3bbbd3` (2026-12-23), grounding v49; dependency-only changes since `38e474a` |
 | Historical v49 evaluation commit | `c285cfa` (2026-10-22), grounding v49; focused controls passed, product completeness target unmet |
-| Previous merged baseline | `5b95dfd` (2026-10-25), grounding v49 with FastAPI and PyMuPDF updates; superseded by PR #96 |
+| Previous merged baseline | `38e474a` (2026-10-29), grounding v49 with FastAPI/PyMuPDF updates and PR #96 security patches; superseded by dependabot PRs #98/#100/#101 |
 | Dependency security | GitHub marked four Dependabot alerts (#2–#5) fixed on 2026-10-29 after PR #96 updated `filelock` to 4.2.4 and `setuptools` to 84.2.1: three `filelock` alerts (one high, two low) and one low `setuptools` alert. The earlier `certifi` alert #1 had been withdrawn. See [Dependabot alerts](https://github.com/tristrange/research-rag-assistant/security/dependabot). |
 | Latest reserved quality evaluation | Commit `6b33f221`, 2026-10-12, grounding contract v40 |
 | Latest known-question end-to-end development check | v49 at `c285cfa`, 2026-10-22: 2/6 answerable cases supported (four answerable refusals), both controls refused, no pipeline errors; not fresh validation |
@@ -46,10 +50,11 @@ verifier reliability remain open.
 | Current verified-answer settings | `gpt-oss:20b`; draft thinking low, verifier thinking medium; temperature/top-p 1; 12,288 context; 4,096 output; 300-second stage timeout |
 | Retrieval | `nomic-embed-text`; `BAAI/bge-reranker-base`; 20 vector candidates; six sources, normally five reranked plus one page-reserve candidate |
 
-Current application code is `38e474a` (2026-10-29). It includes the v49 grounding
-code merged from PR #92 (`c285cfa`), later FastAPI and PyMuPDF dependency
-updates, and the PR #96 `filelock` and `setuptools` security patches; the change
-since `5b95dfd` is dependency-only. The v49 evaluation was run at `c285cfa` on
+Current application code is `d3bbbd3` (2026-12-23). It includes the v49 grounding
+code merged from PR #92 (`c285cfa`), the PR #96 `filelock` and `setuptools`
+security patches (`38e474a`), and subsequent dependabot dependency updates
+(PRs #98, #100, #101); the changes since `c285cfa` are dependency-only. The v49
+evaluation was run at `c285cfa` on
 eight previously inspected questions with fresh retrieval from the existing
 read-only index. Its captured
 application, settings, Ollama, corpus and PDF fingerprints matched before and
@@ -58,7 +63,7 @@ target or demonstrate a general improvement. The latest reserved result still
 describes v40; no fresh reserved check has been run on v49 or on the current
 application code.
 
-The PyMuPDF 2.0 upgrade changes the recorded extraction version. A future
+The PyMuPDF 2.x upgrades change the recorded extraction version. A future
 evaluation should use a freshly indexed corpus, and any comparison with the earlier
 v49 run must acknowledge changed extraction provenance or chunks. Reindexing alone
 does not make the inputs identical.
@@ -67,21 +72,32 @@ does not make the inputs identical.
 
 | Gate | Latest result |
 | --- | --- |
-| Python regressions | PR #96 head `3e37627`: 494 test methods; 477 passed, 17 PostgreSQL contracts skipped locally; the CI job passed |
-| JavaScript logic | 29 passed locally on `5b95dfd`; the PR #96 CI job passed on `3e37627` |
-| Real-browser smoke | 7 passed locally on `5b95dfd`; the PR #96 CI job passed on `3e37627` |
-| Static checks | Ruff and strict mypy (91 files) passed locally on `3e37627`; CodeQL passed in PR #96 |
-| PostgreSQL contracts | Passed in the PR #96 Ubuntu CI job against disposable pgvector |
-| Lockfile | `uv lock --check` passed locally on `3e37627` |
-| CI workflows | `Python, UI and types`, `PostgreSQL contracts` and `CodeQL` passed for PR #96 head `3e37627`; this documentation update is not represented in that record |
+| Python regressions | `d3bbbd3` (2026-12-23): 494 test methods; 476 passed, 1 pre-existing failure (`test_grounding_contracts` `malformed_verifier_json` digest mismatch — environmental, see note below), 17 PostgreSQL contracts skipped locally |
+| JavaScript logic | 29 passed locally on `d3bbbd3` (2026-12-23) |
+| Real-browser smoke | Not run in this maintenance pass; 7 passed locally on `5b95dfd`; the PR #96 CI job passed on `3e37627` |
+| Static checks | Ruff and strict mypy (91 files) passed locally on `d3bbbd3` (2026-12-23) |
+| PostgreSQL contracts | Not run in this maintenance pass; passed in the PR #96 Ubuntu CI job against disposable pgvector |
+| Lockfile | `uv lock --check` passed locally on `d3bbbd3` (2026-12-23) |
+| CI workflows | Last recorded pass: PR #96 head `3e37627`. Dependabot PRs #98/#100/#101 merged after that record; their CI results are on GitHub |
 | Performance baseline | Pending; instrumentation exists, no measured baseline is recorded |
 | Live startup and synthetic example trial | 2026-10-27 on `5b95dfd` with an isolated synthetic paper (not included) and disposable PostgreSQL: startup and indexing passed; both example questions returned `insufficient_evidence`; not a quality evaluation |
 
-The local checks on `5b95dfd` used the supported Apple Silicon macOS target and
-Python 3.14; the JavaScript suite ran on the locally installed Node.js 26. The
+**Pre-existing test failure (environmental):** The `malformed_verifier_json`
+case in `tests/test_grounding_contracts.py` fails on this machine because the
+recorded SHA-256 digest for the repair-draft prompt/schema does not match the
+locally computed digest. The prompt and schema bytes are identical between the
+digest-recording commit (`739538a`) and current HEAD; the mismatch is
+environmental (the digests were captured on a different machine or Python build).
+The test fails identically at every commit back to `739538a`, so this is not a
+regression. All other grounding contract cases pass. Resolution requires
+re-recording the digests on the supported target or making the digest computation
+environment-independent; both need owner approval because re-recording weakens
+the contract pin.
+
+The local checks on `d3bbbd3` used the supported Apple Silicon macOS target and
+Python 3.14.7; the JavaScript suite ran on the locally installed Node.js. The
 documented target and CI use Node.js 24. Full commands and setup are in the
 [development guide](development.md) and [fresh-install checks](install-smoke-test.md).
-The PR #96 head and merge commit `38e474a` have identical file contents.
 
 ## Review evidence
 
@@ -158,8 +174,8 @@ product target is unchanged. The current application code has not been re-evalua
 since the v49 merge and later dependency updates. Further experiments are optional,
 not required for the portfolio milestone.
 
-Before a new evaluation, use a freshly indexed corpus. The PyMuPDF 2.0 upgrade
-changes extraction provenance and can change chunks; a comparison with the earlier
+Before a new evaluation, use a freshly indexed corpus. The PyMuPDF 2.x upgrades
+change extraction provenance and can change chunks; a comparison with the earlier
 v49 run must record those differences. Reindexing alone does not make the inputs
 identical.
 
@@ -194,6 +210,7 @@ identical.
 | 2026-10-29 | Recorded the portfolio stopping point: removed the unvalidated synthetic example from the proposed change and documented further experiments as optional; no application or model change | This page, `README.md` |
 | 2026-10-29 | Observed four open Dependabot alerts: three for `filelock` (one high, two low) and one low for `setuptools`; the earlier `certifi` alert #1 had been withdrawn | GitHub alerts #2–#5 |
 | 2026-10-29 | Merged PR #96 updating `filelock` 3.32.5 → 4.2.4 and `setuptools` 84.0.0 → 84.2.1; GitHub marked alerts #2–#5 fixed on the same date. No application code or model change | `38e474a`, `uv.lock` |
+| 2026-12-23 | Repository maintenance and reconciliation pass. Refreshed the application baseline to `d3bbbd3` after dependabot PRs #98/#100/#101 (dependency-only changes). Documented a pre-existing environmental test failure in `test_grounding_contracts` (`malformed_verifier_json` digest mismatch; fails identically at every commit back to `739538a`). No application code, model, prompt or evaluation setting changed; no quality transition | This page, `uv.lock` |
 
 Historical reports and dated findings remain unchanged. Update this page for
 validated transitions or factual corrections supported by the current repository
