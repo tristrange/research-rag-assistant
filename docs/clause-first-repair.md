@@ -45,6 +45,47 @@ answer. Inspect the local trace to distinguish abstention, malformed output,
 rejection and an unapproved selection. Invalid frozen inputs and transport or
 output-limit failures raise. Never print exception details or trace contents.
 
+## Offline provenance preflight
+
+The [replay evaluator](../scripts/evaluate_grounding_replays.py) already binds
+complete replays to selected source reports and a comparison protocol. Keep
+using it for those reports. The [revival diagnostic](../scripts/diagnose_revival.py)
+reads individual A rows. Their IDs and verdicts cannot establish the inputs.
+**The historical comparison remains blocked** unless independent generation
+records establish every field below, including which exact result they cover.
+Never backfill from today's defaults, another run or a reconstructed catalogue.
+
+For future local runs, keep everything below in a fresh ignored directory.
+
+1. Freeze a private [Inputs](../scripts/frozen_preflight.py) JSON reference per
+   matrix ordinal. Include the ordered `cases`, one-based `matrix_ordinal`, exact
+   `question`, every ordered visible `ChunkData` in `sources` (including explicit
+   section and uncited chunks), the indexed snapshot's `corpus_sha256` and a
+   `runtime` from `RuntimeSnapshot` for the one model. Keep the original matrix,
+   input report, protocol and runner revision. Preserve missingness.
+2. Before **each** generation, call `capture(inputs)` on the actual inputs
+   with a fresh runtime observation. Persist its fields and `run_ordinal`
+   immediately. Use the ordinary grounding settings unchanged. If a runner
+   overrides a request, the module settings alone cannot attest that call.
+3. Retain the completed row bytes and failures. Finish the record alongside the
+   row, replacing the filename suffix `.json` with `.provenance.json`. Add
+   `result_sha256` of the exact bytes, fresh `runtime_after` in the same format,
+   `status` and boolean `truncated` from observed completion. Only `complete`
+   and `false` can pass. Leave unknowns unresolved. Preserve original evidence
+   separately if losslessly adapting an older record.
+4. Run this offline for ordinal 5 (runs 1–4), then 4 and 8 (run 1 each).
+
+   ```sh
+   uv run --locked --offline python -m scripts.frozen_preflight "$REVIVAL_DIR" "$REFERENCE"
+   ```
+
+Require exit zero for all three distinct ordinals. Other fixed-source runners
+can use `compare(inputs, run_ordinal, record_bytes, result_bytes)` for each
+predeclared run. Any exception or nonempty difference blocks comparison.
+The check assumes trusted, contemporaneous records. It verifies consistency
+against the reference and local code. It cannot authenticate a newly written
+record, check the installed runtime, or decide whether a repair was eligible.
+
 ## Frozen comparison for Dot, when authorized locally
 
 1. Use a fresh private, ignored output location and retain failures. Keep all
@@ -53,7 +94,7 @@ output-limit failures raise. Never print exception details or trace contents.
    Ollama model and digest before sending input. No downloads, hosted services,
    live retrieval, database access or reindexing. Keep prompts, outputs, file
    names, identifiers and hashes out of chat and shared logs.
-2. Before generation, freeze the matrix order and fingerprint all inputs. Check
+2. Require the [offline preflight](#offline-provenance-preflight). Check
    the four A runs in order (screen, A1, A2, A3) against the original corpus,
    source order and metadata, model digest, runtime, grounding code and settings.
    Save the candidate commit and script hash separately. Require v49,
