@@ -84,6 +84,13 @@ enabled, require the check names reported for the pull request:
 - `PostgreSQL contracts`: disposable pgvector integration tests.
 - `CodeQL`: GitHub code scanning.
 
+For a pull request or main push that changes only Markdown under `docs/`,
+the regression workflow reports its two existing named test jobs as skipped
+after a lightweight history comparison. CodeQL remains independent. Manual
+runs, unknown or empty ranges, root README changes (packaging metadata), and
+any other path changes still run the full suite. Renames count both paths.
+A documentation-only main push does not cancel earlier main runs.
+
 The repository owner applies branch protection or a ruleset in GitHub settings.
 Configure `main` to require a pull request, require the checks above, and block
 force pushes. These settings are not stored in this repository. Confirm rule names
