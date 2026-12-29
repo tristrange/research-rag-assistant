@@ -66,6 +66,7 @@ model names, settings and outcomes remain as recorded; they do not override the
 
 **Retrieval and context experiments**
 
+- [Local embedding comparison, December 2026](embedding-comparison-2026-12-29.md)
 - [Neighboring context](neighbor-context-evaluation.md)
 - [Retrieval evidence coverage](retrieval-evidence-coverage.md)
 - [Verified context comparison](verified-context-comparison.md)
