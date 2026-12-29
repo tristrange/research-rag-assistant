@@ -12,18 +12,21 @@ def docs_only(base: str, head: str, *, cwd: Path | None = None) -> bool:
         return False
 
     try:
-        changed = subprocess.run(
+        result = subprocess.run(
             ["git", "diff", "--name-only", "-z", "--no-renames", base, head, "--"],
             cwd=cwd,
-            check=True,
+            check=False,
             capture_output=True,
-        ).stdout
-    except OSError, subprocess.CalledProcessError:
+        )
+    except OSError:
+        return False
+
+    if result.returncode != 0:
         return False
 
     # NUL-delimited paths preserve unusual filenames; disabling rename detection
     # ensures that moving code into docs still registers the deleted code path.
-    paths = changed.split(b"\0")[:-1]
+    paths = result.stdout.split(b"\0")[:-1]
     return bool(paths) and all(
         path.startswith(b"docs/") and path.endswith(b".md") for path in paths
     )
