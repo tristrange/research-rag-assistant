@@ -81,6 +81,7 @@ model names, settings and outcomes remain as recorded; they do not override the
 - [Verified claims](verified-claims-evaluation.md)
 - [Section/refusal regressions](section-refusal-regressions.md)
 - [Grounding refusal diagnostics](grounding-refusal-diagnostics.md)
+- [Repeated no-effect claims in saved development runs](revival-effect-strength.md)
 - [Question coverage and evidence](question-coverage-evidence.md)
 - [Shared verifier evidence](shared-evidence-verification.md)
 - [Draft source selection](draft-source-selection.md)
