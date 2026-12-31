@@ -2,6 +2,7 @@
 
 import json
 import re
+from typing import Literal
 
 from pydantic import Field
 
@@ -31,10 +32,13 @@ class Repair(StrictModel):
     selections: list[Selection] = Field(max_length=MAX_CLAIMS)
 
 
-def _ranges(quote: str) -> list[tuple[int, int]]:
+type RangeMode = Literal["both", "full", "split"]
+
+
+def _ranges(quote: str, mode: RangeMode = "both") -> list[tuple[int, int]]:
     """Offer the whole excerpt or a semicolon-delimited part, never arbitrary cuts."""
-    spans = [(0, len(quote))]
-    if ";" in quote:
+    spans = [] if mode == "split" else [(0, len(quote))]
+    if mode != "full" and ";" in quote:
         for match in re.finditer(r"[^;]+", quote):
             part = match.group()
             start = match.start() + len(part) - len(part.lstrip())
@@ -86,6 +90,7 @@ def _compose(
     previous: GroundedDraft,
     catalogue: list[VerifierEvidence],
     selections: list[Selection],
+    mode: RangeMode = "both",
 ) -> GroundedDraft:
     claims: list[GroundedClaim] = []
     for index, (claim, selection) in enumerate(
@@ -97,7 +102,7 @@ def _compose(
         quote = entry["quote"]
         if (
             index not in entry["claim_indexes"]
-            or (selection.start, selection.end) not in _ranges(quote)
+            or (selection.start, selection.end) not in _ranges(quote, mode)
             or quote[selection.start : selection.end] != selection.clause
         ):
             raise ValueError("ineligible or inexact clause")
@@ -117,6 +122,7 @@ def repair_once(
     initial: list[dict[str, object]],
     *,
     trace: list[dict[str, object]],
+    mode: RangeMode = "both",
 ) -> list[AnswerClaim]:
     """Return only approved claims. Invalid frozen inputs and call failures propagate.
 
@@ -134,7 +140,8 @@ def repair_once(
                 "stage": "verification",
                 "output": initial[1]["output"],
                 "evidence_catalogue": [
-                    {**entry, "ranges": _ranges(entry["quote"])} for entry in catalogue
+                    {**entry, "ranges": _ranges(entry["quote"], mode)}
+                    for entry in catalogue
                 ],
             },
             {"stage": "rejected", "reason": initial[2]["reason"]},
@@ -153,7 +160,7 @@ def repair_once(
         if not selections:
             trace.append({"stage": "abstained"})
             return []
-        draft = _compose(previous, catalogue, selections)
+        draft = _compose(previous, catalogue, selections, mode)
     except ValueError:
         trace.append({"stage": "invalid_selection"})
         return []
