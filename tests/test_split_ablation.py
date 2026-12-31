@@ -13,6 +13,7 @@ import httpx
 
 from scripts import split_ablation as experiment
 from scripts import synthetic_repair as study
+from scripts.audit_split_prefix import inventory
 from scripts.split_cases import MATRIX
 from tests.test_synthetic_repair import response
 
@@ -150,6 +151,21 @@ class SplitTests(unittest.TestCase):
                 path.write_bytes(prior)
         with self.assertRaises(FileExistsError):
             experiment.run(self.root, self.raw, self.schedule)
+
+    def test_prefix_preserves_failure_and_pending_and_rejects_gaps(self) -> None:
+        self.send.side_effect = [
+            response({"answerable": False, "claims": []}),
+            httpx.ReadTimeout("timeout"),
+        ]
+        self.assertFalse(experiment.run(self.root, self.raw, self.schedule))
+        report = inventory(self.root)
+        self.assertEqual(report["verified"], ["1-O"])
+        self.assertEqual(report["blocked"], ["1-F"])
+        self.assertEqual(len(report["pending"]), 15)
+        self.assertEqual(self.send.call_count, 2)
+        (self.root / "3-F.before.json").touch()
+        with self.assertRaisesRegex(ValueError, "after stop"):
+            inventory(self.root)
 
     def test_reject_plan_or_version_drift_before_sending(self) -> None:
         with (
