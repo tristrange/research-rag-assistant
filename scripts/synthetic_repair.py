@@ -3,6 +3,7 @@
 import json
 import sys
 import tempfile
+from collections.abc import Callable
 from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
@@ -133,6 +134,9 @@ def run_arm(
     initial: Trace,
     deadline: float,
     plan_hash: str,
+    *,
+    execute: Callable[[str, frozen.Inputs, Trace, Trace], list[AnswerClaim]] = repair,
+    max_calls: int = 3,
 ) -> bool:
     prefix = f"{inputs.matrix_ordinal}-{arm}"
     before = {**frozen.capture(inputs), "run_ordinal": 1}
@@ -147,7 +151,7 @@ def run_arm(
             or json["options"]
             != {"temperature": 1.0, "top_p": 1.0, "num_ctx": 12288, "num_predict": 4096}
             or timeout != 300
-            or len(requests) >= 3
+            or len(requests) >= max_calls
             or runtime() != inputs.runtime
             or monotonic() >= deadline
         ):
@@ -172,7 +176,7 @@ def run_arm(
     after = None
     with capture_calls() as calls, patch.object(httpx, "post", post):
         try:
-            claims = repair(arm, inputs, initial, trace)
+            claims = execute(arm, inputs, initial, trace)
         except Exception as exc:
             error = type(exc).__name__
         try:
