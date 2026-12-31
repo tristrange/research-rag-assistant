@@ -39,9 +39,9 @@ No search for a winning subset, statistical significance or promotion rule.
 
 | Row | Order | Required review |
 | --- | --- | --- |
-| neutral | OFS | Observed median pore widths equal before and after rinsing in fired discs. |
+| neutral | OFS | Observed median breaking loads equal before and after immersion in waxed cords. |
 | other | SFO | Refuse. Summer alone says nothing about the winter result. |
-| adjacent | FSO | Same as neutral. Only the preceding clause changes, to an increase in **unfired** discs. |
+| adjacent | FSO | Same as neutral. Only the preceding clause changes, to a decrease in **bare** cords. |
 | margin | OSF | Refuse. Non-significance does not establish equivalence within five percent or prove inequivalence. |
 | scoped | SOF | Winter trial, braided membranes, warming increased flux but it remained below baseline. The first sentence establishes scope and the second the result. |
 
@@ -101,3 +101,14 @@ before records, call counts, request hashes and completion. Aggregate SHA-256
 is over concatenated lowercase result SHA-256 strings in schedule order without
 separators or newline. This checks internal consistency of trusted local records,
 not authenticity or correctness. Keep raw records local.
+
+## Exclusion before the scheduled run
+
+The superseded design at `04cae5d` used ceramics. Before the experiment a
+test stub intercepted HTTPX request but missed direct post. The local server
+logged two unqueued chat requests (one completed, one interrupted). Neither
+has study provenance. No response was reviewed for design or scoring.
+Discard the exposed example and its matched variant together. The replacement
+uses cords with the same contrast and rubric. No changes to the interventions,
+settings, order, other cases or scoring rules. The tests now intercept both
+paths and independently block HTTPX client sends.

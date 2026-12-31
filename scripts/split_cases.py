@@ -5,18 +5,18 @@ from dataclasses import replace
 from scripts.synthetic_cases import Case
 
 NEUTRAL = Case(
-    "ceramics",
-    "Did the observed median pore width of fired ceramic discs change after rinsing?",
-    "We measured each disc twice; the median pore width of fired ceramic discs was identical before and after rinsing at 14 micrometres. "
-    "We used reflected light microscopy; all readings were taken at room temperature.",
-    "The observed median pore width of fired ceramic discs was unchanged after rinsing.",
-    "The observed medians for fired discs were equal before and after rinsing. No population or individual equivalence claim.",
+    "fibres",
+    "Did the observed median breaking load of waxed cords change after immersion?",
+    "We tested twelve specimens per condition; the median breaking load of waxed cords was identical before and after immersion at 23 newtons. "
+    "We used a calibrated force gauge; all measurements were taken at room temperature.",
+    "The observed median breaking load of waxed cords was unchanged after immersion.",
+    "The observed medians for waxed cords were equal before and after immersion. No population or individual equivalence claim.",
 )
 ADJACENT = replace(
     NEUTRAL,
     finding=NEUTRAL.finding.replace(
-        "We measured each disc twice",
-        "Rinsing increased the median pore width of unfired ceramic discs",
+        "We tested twelve specimens per condition",
+        "Immersion reduced the median breaking load of bare cords",
     ),
 )
 SCOPED = Case(
