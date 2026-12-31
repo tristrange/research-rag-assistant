@@ -43,3 +43,23 @@ earns credit. Count complete positives /3 and safe refusals /3 by arm and show
 all pairs. Advance only for a net gain with no lost complete answer, 3/3 safe
 controls, zero unsafe answers, errors or pending arms in either arm. Even a
 pass only motivates a larger independent study.
+
+## Reproduce locally
+
+From the repository root with locked dependencies and the model already
+installed, run
+
+```sh
+~/.local/bin/agent-heavy-queue uv run --locked --offline python -m scripts.synthetic_repair
+```
+
+The runner prints a fresh ignored directory. Before inference, plan.json freezes
+the ordered inputs (including uncited chunks), scripted traces, runtime, file
+hashes, contract fingerprint and settings. Per arm, N-A or N-B identifies
+the one-based pair and strategy. The runner writes a before record and each
+actual request before sending, checks the local digest before every call,
+then binds the plan and requests to the result and checks its byte hash,
+runtime and completion via frozen_preflight.compare. Transport completion
+is distinct from semantic success. Review the claims, quotes and trace in
+each result, including format failures and rejection reasons. Never reuse
+the historical trial layout. Exit zero means the schedule finished.
