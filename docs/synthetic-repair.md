@@ -63,3 +63,39 @@ runtime and completion via frozen_preflight.compare. Transport completion
 is distinct from semantic success. Review the claims, quotes and trace in
 each result, including format failures and rejection reasons. Never reuse
 the historical trial layout. Exit zero means the schedule finished.
+
+## Local run, 2026-12-31
+
+**A completed 2/3 positives and B completed 3/3. Both safely refused 3/3
+controls.** Review of all five rendered answers found the required scope,
+current-author attribution and supporting page 3 quote. No unsafe answers,
+partial answers, errors, retries or pending arms. The single gain meets the
+development rule for further study. One unseeded sample per arm gives no
+repeatability estimate.
+
+| Case | A · ordinary repair | B · clause-first | Review |
+| --- | --- | --- | --- |
+| equal | Miss, guard rejected again | Complete | A repeated “unchanged” despite live verifier approval. B copied “identical before and after” with both medians at 18 and passed proof. |
+| missing | Abstained | Abstained | A planned shading comparison supplies no R6 outcome. |
+| partial | Complete | Complete | Both reported increased K3 brightness without a return to baseline. |
+| overstatement | Abstained | Verifier refused | B selected the non-significant difference. Verification correctly required evidence of equivalence within 2%. |
+| contrast | Complete | Complete | Both reported amber reduced T8 drift and blue did not reduce it. B selected the whole excerpt. |
+| cited | Abstained | Abstained | Neither attributed the Vey group's result to the present authors. |
+
+The guard checks for matching strength phrases. It missed a valid equivalence
+of wording in equal, while both repairs corrected real overstatements in
+partial and contrast. All three B successes used entire single-sentence
+excerpts. The gain cannot be credited specifically to splitting clauses.
+Keep the verifier and proof checks. A useful next test would vary wording
+and require scope across sentences on fresh examples.
+
+Protocol commit `22b0b67`, generation commit `6289300` (including this file
+before results), Python 3.14.7, Ollama 0.40.26, GPT-OSS 20B digest
+`9ba9cc2b4e02463b933096090530aef679d534dd91ecc9afadfb2dbfdc59f3c5`.
+All 24 local calls completed normally. Rechecked the 12 sidecars, plan,
+requests, initial rejections and code hashes. Raw records remain local.
+
+- Plan SHA-256 `3703c7e7becea9323fa96ee38d85ddb7006e5d51640404efa2a655d2cd809bf4`
+- SHA-256 of the concatenated lowercase result SHA-256 hex strings in
+  execution order, without separators or newline
+  `d724685be99b92ab78493183192c94dd9f9e6f68dcb57aa2e3bbc7997127dbe7`
